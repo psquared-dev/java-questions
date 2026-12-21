@@ -1133,57 +1133,57 @@ This approach worked for small programs but caused serious problems in real-worl
 
 1. **Create & destroy (no thread reuse):**
 
-  * **Raw Threads:** Every task spawns a brand-new OS thread, burns memory/CPU, and throws it away when done.
-  * **`ExecutorService` fix:** Keeps a **Thread Pool** of worker threads alive so they pick up the next task and get
-    reused over and over.
+    * **Raw Threads:** Every task spawns a brand-new OS thread, burns memory/CPU, and throws it away when done.
+    * **`ExecutorService` fix:** Keeps a **Thread Pool** of worker threads alive so they pick up the next task and get
+      reused over and over.
 
 
 2. **Tasks and execution logic are glued together:**
 
-  * **Raw Threads:** `new Thread(task).start()` hardcodes *how* the task runs right inside your business logic.
-  * **`ExecutorService` fix:** Separates *what* to run (`Runnable`/`Callable`) from *how* it runs
-    (`executor.submit(task)`), so you can swap pool sizes or strategies in one place.
+    * **Raw Threads:** `new Thread(task).start()` hardcodes *how* the task runs right inside your business logic.
+    * **`ExecutorService` fix:** Separates *what* to run (`Runnable`/`Callable`) from *how* it runs
+      (`executor.submit(task)`), so you can swap pool sizes or strategies in one place.
 
 
 3. **Shared mutable state to get the data:**
 
-  * **Raw Threads:** Because `Runnable.run()` returns `void`, you had to write results into a shared variable and manually
-    guard it with locks or `join()`.
-  * **`ExecutorService` fix:** Gives you `Callable<V>` and `Future<V>`, so the worker returns the result directly without
-    you managing shared mutable fields.
+    * **Raw Threads:** Because `Runnable.run()` returns `void`, you had to write results into a shared variable and manually
+      guard it with locks or `join()`.
+    * **`ExecutorService` fix:** Gives you `Callable<V>` and `Future<V>`, so the worker returns the result directly without
+      you managing shared mutable fields.
 
 
 4. **Track completion:**
 
-  * **Raw Threads:** You had to manually track thread references and call `thread.join()` or maintain custom
-    flags/counters.
-  * **`ExecutorService` fix:** `Future.isDone()`, `Future.get()`, `invokeAll()`, and `invokeAny()` let you check status,
-    wait for completion, or cancel tasks cleanly.
+    * **Raw Threads:** You had to manually track thread references and call `thread.join()` or maintain custom
+      flags/counters.
+    * **`ExecutorService` fix:** `Future.isDone()`, `Future.get()`, `invokeAll()`, and `invokeAny()` let you check status,
+      wait for completion, or cancel tasks cleanly.
 
 
 5. **Stop accepting new tasks:**
 
-  * **Raw Threads:** There is no central gatekeeper, so any part of your app can keep spawning threads even while the app
-    is trying to stop.
-  * **`ExecutorService` fix:** Calling `shutdown()` immediately closes the door to new submissions (throwing
-    `RejectedExecutionException` if anything else tries to submit).
+    * **Raw Threads:** There is no central gatekeeper, so any part of your app can keep spawning threads even while the app
+      is trying to stop.
+    * **`ExecutorService` fix:** Calling `shutdown()` immediately closes the door to new submissions (throwing
+      `RejectedExecutionException` if anything else tries to submit).
 
 
 6. **Shutdown cleanly:**
 
-  * **Raw Threads:** You had to manually interrupt every thread you created and hope you didn't miss one or leave a
-    daemon/non-daemon thread hanging.
-  * **`ExecutorService` fix:** `shutdown()` lets in-flight and queued tasks finish, `awaitTermination(timeout, unit)`
-    waits for them, and `shutdownNow()` forces an interrupt if they take too long.
+    * **Raw Threads:** You had to manually interrupt every thread you created and hope you didn't miss one or leave a
+      daemon/non-daemon thread hanging.
+    * **`ExecutorService` fix:** `shutdown()` lets in-flight and queued tasks finish, `awaitTermination(timeout, unit)`
+      waits for them, and `shutdownNow()` forces an interrupt if they take too long.
 
 
 7. **No easy way to build the Producer-Consumer pattern:**
 
-  * **Raw Threads:** You had to manually wire up a shared queue, `ReentrantLock` or `synchronized`, `wait()`/`notifyAll()`
-    (or `Condition`s), and worker loops yourself.
-  * **`ExecutorService` fix:** `ThreadPoolExecutor` **is** a built-in Producer-Consumer engine—your calling threads are
-    the **Producers** putting tasks into a `BlockingQueue`, and the pool's worker threads are the **Consumers** pulling
-    tasks out and executing them.
+    * **Raw Threads:** You had to manually wire up a shared queue, `ReentrantLock` or `synchronized`, `wait()`/`notifyAll()`
+      (or `Condition`s), and worker loops yourself.
+    * **`ExecutorService` fix:** `ThreadPoolExecutor` **is** a built-in Producer-Consumer engine—your calling threads are
+      the **Producers** putting tasks into a `BlockingQueue`, and the pool's worker threads are the **Consumers** pulling
+      tasks out and executing them.
 
 # Q - What is an Executor interface?
 
