@@ -1,22 +1,24 @@
-* [Q - What are different categories of design patterns?](#q---what-are-different-categories-of-design-patterns)
-* [Q - How to implement Singleton Design Pattern](#q---how-to-implement-singleton-design-pattern)
-* [Q - How to implement Factory Pattern?](#q---how-to-implement-factory-pattern)
-* [Q - How to implement Abstract Factory Pattern?](#q---how-to-implement-abstract-factory-pattern)
-* [Q - Diff b/w Factory pattern and Abstract factory pattern](#q---diff-bw-factory-pattern-and-abstract-factory-pattern)
-* [Q - How to implement Builder Pattern](#q---how-to-implement-builder-pattern)
-* [Q - What is Prototype pattern?](#q---what-is-prototype-pattern)
-* [Q - What is Adapter pattern?](#q---what-is-adapter-pattern)
-* [Q - What is Decorator pattern?](#q---what-is-decorator-pattern)
-* [Q - What is Facade Pattern](#q---what-is-facade-pattern)
-* [Q - What is Proxy pattern?](#q---what-is-proxy-pattern)
-* [Q - What is Strategy pattern?](#q---what-is-strategy-pattern)
-* [Q - What is Chain of Responsibility (COR) design Pattern](#q---what-is-chain-of-responsibility-cor-design-pattern)
+<!-- TOC -->
+  * [Q - What are different categories of design patterns?](#q---what-are-different-categories-of-design-patterns)
+  * [Q - How to implement Singleton Design Pattern](#q---how-to-implement-singleton-design-pattern)
+  * [Q - How to implement Factory Pattern?](#q---how-to-implement-factory-pattern)
+  * [Q - How to implement Abstract Factory Pattern?](#q---how-to-implement-abstract-factory-pattern)
+  * [Q - Diff b/w Factory pattern and Abstract factory pattern](#q---diff-bw-factory-pattern-and-abstract-factory-pattern)
+  * [Q - How to implement Builder Pattern](#q---how-to-implement-builder-pattern)
+  * [Q - What is Prototype pattern?](#q---what-is-prototype-pattern)
+  * [Q - What is Adapter pattern?](#q---what-is-adapter-pattern)
+  * [Q - What is Decorator pattern?](#q---what-is-decorator-pattern)
+  * [Q - What is Facade Pattern](#q---what-is-facade-pattern)
+  * [Q - What is Proxy pattern?](#q---what-is-proxy-pattern)
+  * [Q - What is Strategy pattern?](#q---what-is-strategy-pattern)
+  * [Q - What is Chain of Responsibility (COR) design Pattern](#q---what-is-chain-of-responsibility-cor-design-pattern)
+<!-- TOC -->
 
 ## Q - What are different categories of design patterns?
 
 Design patterns are categorized into three main groups based on the type of problem they solve:
 
-### 1. Creational Patterns
+<h3> 1. Creational Patterns </h3>
 
 These patterns deal with **Object Creation**. They help create objects in a manner suitable 
 to the situation, hiding the logic of how exactly the object is created (so you aren't spamming `new` everywhere).
@@ -33,7 +35,7 @@ to the situation, hiding the logic of how exactly the object is created (so you 
     * **Prototype**: Creates new instances by cloning an existing prototype instance.
 
 
-### 2. Structural Patterns
+<h3> 2. Structural Patterns </h3>
 
 These patterns deal with **Class & Object Composition**. They show you how to assemble different   
 classes into larger structures while keeping them flexible.
@@ -47,7 +49,7 @@ classes into larger structures while keeping them flexible.
    * **Proxy**: Provides a placeholder or surrogate object to control access, perform lazy 
       initialization, or handle cross-cutting concerns (e.g., Spring's @Transactional or AOP security proxies).
 
-### 3. Behavioral Patterns
+<h3> 3. Behavioral Patterns </h3>
 
 These patterns deal with **Communication between Objects**. They focus on how objects 
 interact and distribute responsibilities.
@@ -207,7 +209,7 @@ public class Example12 {
 
 Here is why how double check works and why `volatile` is needed:
 
-### Sequence of events (step-by-step)
+<h3> Sequence of events (step-by-step) </h3>
 
 Initial state:
 
@@ -259,7 +261,7 @@ Had there been no second check, `T2` would have created another instance overwri
 
 This is why **double-checked locking** is needed.
 
-### Why volatile is required?
+<h3> Why volatile is required? </h3>
 
 The line `instance = new Config(1, "Default");` looks like one instruction, but at the bytecode level, it is actually three:
 
@@ -295,12 +297,12 @@ In an e-commerce app, a user selects a payment method (PayPal, Stripe, Credit Ca
 Your code shouldn't have if `(type == "PayPal")` logic scattered everywhere. Instead, you centralize
 that decision in a **Simple Factory**.
 
-### The Scenario
+<h3> The Scenario </h3>
 
 You receive a payment type from the frontend (e.g., "PAYPAL"), and you need to instantiate the correct
 class to handle the transaction.
 
-### 1. The Common Interface
+<h3> 1. The Common Interface </h3>
 
 All payment methods must look the same to the rest of the app.
 
@@ -310,7 +312,7 @@ public interface PaymentProcessor {
 }
 ```
 
-### 2. The Concrete Implementations
+<h3> 2. The Concrete Implementations </h3>
 
 The actual logic for connecting to different banks/APIs.
 
@@ -334,7 +336,7 @@ class CryptoProcessor implements PaymentProcessor {
 }
 ```
 
-### 3. The Simple Factory
+<h3> 3. The Simple Factory </h3>
 
 This is the core of the pattern: A single class that encapsulates the `switch` statement.
 This keeps your main business logic clean.
@@ -362,7 +364,7 @@ public class PaymentFactory {
 }
 ```
 
-### 4. The Client Code (Realistic Usage)
+<h3> 4. The Client Code (Realistic Usage) </h3>
 
 Your Controller or Service layer just asks the factory for the object. It doesn't know how `PayPalProcessor` is created.
 
@@ -382,7 +384,7 @@ public class CheckoutService {
 }
 ```
 
-### Why is this "Realistic" & Useful?
+<h3> Why is this "Realistic" & Useful? </h3>
 
 * **Centralized Change:** If you want to replace `PayPalProcessor` with a new version (e.g., `PayPalV2Processor`),
   you only change code in one place (the Factory). You don't have to hunt down every `new PayPalProcessor()` in your app.
@@ -410,7 +412,7 @@ Imagine you are building an application that needs to be deployed on AWS (Amazon
 You cannot accidentally mix an AWS Server with Google Storage. The Abstract Factory ensures this consistency.
 
 
-### 1. The Abstract Products (The Interfaces)
+<h3> 1. The Abstract Products (The Interfaces) </h3>
 
 First, we define what our application needs, regardless of the provider.
 
@@ -426,7 +428,7 @@ interface Instance {
 }
 ```
 
-### 2. The Concrete Products (The "Family" Members)
+<h3> 2. The Concrete Products (The "Family" Members) </h3>
 
 Now we implement the specific versions for each cloud.
 
@@ -456,7 +458,7 @@ class GoogleComputeEngine implements Instance {
 }
 ```
 
-### 3. The Abstract Factory
+<h3> 3. The Abstract Factory </h3>
 
 This interface defines the "Family" creation. Note that it creates both storage and compute.
 
@@ -467,7 +469,7 @@ interface CloudFactory {
 }
 ```
 
-### 4. The Concrete Factories
+<h3> 4. The Concrete Factories </h3>
 
 These factories group the correct products together.
 
@@ -485,7 +487,7 @@ class GoogleFactory implements CloudFactory {
 }
 ```
 
-### 5. The Client Code (Realistic Usage)
+<h3> 5. The Client Code (Realistic Usage) </h3>
 
 Your main application logic does not know about "AWS" or "Google". It just asks for "Storage" and "Instance".
 
@@ -524,7 +526,7 @@ Here is a realistic example using Spring Boot, which is the industry standard fo
 In this approach, you never write `new AwsFactory()`. The Spring Container reads the config and "injects"
 the correct factory into your code automatically.
 
-#### 1. The Configuration (application.properties)
+<h4> 1. The Configuration (application.properties) </h4>
 
 This is the only thing you change to switch providers.
 
@@ -533,7 +535,7 @@ This is the only thing you change to switch providers.
 app.cloud.provider=AWS
 ```
 
-#### 2. The Abstract Factory & Implementations
+<h4> 2. The Abstract Factory & Implementations </h4>
 
 (Assuming these interfaces and classes exist from our previous step).
 
@@ -547,7 +549,7 @@ public class AwsFactory implements CloudFactory { ... }
 public class GoogleFactory implements CloudFactory { ... }
 ```
 
-#### 3. The DI Configuration Class
+<h4> 3. The DI Configuration Class </h4>
 
 This replaces the manual "Factory Maker" logic. We use @ConditionalOnProperty to tell Spring which bean to create.
 
@@ -575,7 +577,7 @@ public class CloudConfig {
 }
 ```
 
-#### 4. The Client Code (Your Service)
+<h4> 4. The Client Code (Your Service) </h4>
 
 Notice there is no if/else logic here. You just ask for `CloudFactory`. Spring injects the one that matches the config.
 
@@ -606,7 +608,7 @@ public class BackendService {
 }
 ```
 
-#### Summary of Execution
+<h4> Summary of Execution </h4>
 
 * **App Start:** Spring reads application.properties → sees AWS.
 * **Config Phase:** Spring activates awsFactory() bean and ignores googleFactory().
@@ -629,7 +631,7 @@ a Windows Checkbox, and a Windows Scrollbar).
 
 Here are a few examples:
 
-### Examples of Factory Pattern
+<h3> Examples of Factory Pattern </h3>
 
 Both `java.nio.file.Paths` and `java.nio.channels.Selector` are excellent, real-world examples of the 
 Factory Pattern (specifically the Static Factory Method).
@@ -637,7 +639,7 @@ Factory Pattern (specifically the Static Factory Method).
 They perfectly demonstrate the main goal of the Factory pattern: 
 **"Hiding the logic of creation and the specific implementation class from the user."**
 
-#### 1. The Paths API Example
+<h4> 1. The Paths API Example </h4>
 
 When you call `Paths.get()`, you don't care how the path is created or what operating system you are on. 
 You just want a `Path` object.
@@ -658,7 +660,7 @@ public static Path get(String first, String... more) {
 }
 ```
 
-#### 2. The Selector.open() Example
+<h4> 2. The Selector.open() Example </h4>
 
 This is an even stronger example of a factory pattern.
 
@@ -680,11 +682,11 @@ public static Selector open() throws IOException {
 }
 ```
 
-### Examples of Abstract Factory Pattern
+<h3> Examples of Abstract Factory Pattern </h3>
 
 The best real-world example for Abstract Factory in Java is JDBC (Java Database Connectivity).
 
-#### 1. The JDBC Example (java.sql.Connection)
+<h4> 1. The JDBC Example (java.sql.Connection) </h4>
 
 In JDBC, the `Connection` interface acts as an Abstract Factory.
 
@@ -809,7 +811,7 @@ The **Prototype Pattern** is a **Creational Pattern** where you create
 a new object by **copying an existing object** instead of using `new` to build one from scratch.
 
 
-### Why Do We Need It? (What Problems Does It Solve?)
+<h3> Why Do We Need It? (What Problems Does It Solve?) </h3>
 
 * **Faster Object Creation:** Creating an object from scratch might be slow (like fetching data from a 
     database or running heavy math). Copying an existing object in RAM is instant.
@@ -818,7 +820,7 @@ a new object by **copying an existing object** instead of using `new` to build o
 * **Decoupled Code:** Your code doesn't need to know the exact class constructor to make a copy.
 
 
-###  How to Implement It: `clone()` vs. Copy Constructor
+<h3>  How to Implement It: `clone()` vs. Copy Constructor </h3>
 
 In Java, you can copy an object in two ways:
 
@@ -835,7 +837,7 @@ In Java, you can copy an object in two ways:
 
 ---
 
-### Code Example
+<h3> Code Example </h3>
 
 ```java
 // Inner helper object
@@ -933,13 +935,13 @@ Clone 2: Alice living in Paris
 The Adapter Pattern allows objects with incompatible interfaces to collaborate.
 It acts as a bridge between two objects that otherwise couldn't work together.
 
-### The Best Analogy: The Power Plug
+<h3> The Best Analogy: The Power Plug </h3>
 
 * **The Problem:** You have a laptop with a **US Plug** (The Client).
 * **The Obstacle:** You are in a hotel in London, and the wall has a **UK Socket** (The Incompatible Service).
 * **The Solution:** You use a **Travel Adapter**. It takes the US plug on one side and fits into the UK socket on the other.
 
-### Why is it needed in code?
+<h3> Why is it needed in code? </h3>
 
 1. **Legacy Code Integration:** You have an old system that expects data in `XML` format, but your new
    modern library returns `JSON`. You write an adapter to convert JSON to XML on the fly.
@@ -947,7 +949,7 @@ It acts as a bridge between two objects that otherwise couldn't work together.
 2. **3rd Party Libraries:** You want to use a fancy charting library, but its methods (`drawGraph(x, y)`) don't match
    the interface your app uses (`render(Coordinate c)`). You wrap the library in an adapter.
 
-### The Implementation Structure
+<h3> The Implementation Structure </h3>
 
 There are 3 main players:
 
@@ -955,13 +957,13 @@ There are 3 main players:
 * **Adaptee (Incompatible Class):** The useful class you want to use, but can't directly.
 * **Adapter:** The wrapper class that translates calls.
 
-### Adapter Pattern in Java
+<h3> Adapter Pattern in Java </h3>
 
 Here are the two most famous examples of the Adapter Pattern inside the Java Standard Library (JDK).
 You have likely used them without realizing they were adapters.
 
 
-#### 1. Arrays.asList() (Array to List Adapter)
+<h4> 1. Arrays.asList() (Array to List Adapter) </h4>
 
 * **The Problem:** You have a legacy Array (`String[]`), but your API requires a `List<String>`.
   Arrays and Lists have completely different interfaces (e.g., arrays use `.length`, lists use `.size()`).
@@ -984,7 +986,7 @@ System.out.println(namesList.get(0)); // Output: John
 **Note:** This is a special adapter where changes to the List actually modify the original Array (passed by reference).
 
 
-#### 2. InputStreamReader (Bytes to Characters Adapter)
+<h4> 2. InputStreamReader (Bytes to Characters Adapter) </h4>
 
 * **The Problem:** The `System.in` stream (keyboard input) provides Bytes. But Java's `BufferedReader`
   (which reads lines of text) expects Characters. Bytes and Characters are incompatible types.
@@ -1002,11 +1004,11 @@ InputStreamReader adapter = new InputStreamReader(input);
 BufferedReader reader = new BufferedReader(adapter);
 ```
 
-### Implementation of Adapter pattern
+<h3> Implementation of Adapter pattern </h3>
 
 Here is a highly realistic example that happens in almost every enterprise application: **Payment Gateway Integration**.
 
-#### The Scenario
+<h4> The Scenario </h4>
 
 Your e-commerce application is built to accept payments.
 You have a standard interface `PaymentProcessor` that your checkout page uses.
@@ -1019,7 +1021,7 @@ You have a standard interface `PaymentProcessor` that your checkout page uses.
 
 This is the perfect use case for an **Adapter**.
 
-#### 1. The Target Interface (Your App's Standard)
+<h4> 1. The Target Interface (Your App's Standard) </h4>
 
 This is the interface your `CheckoutService` talks to. It doesn't know about PayPal or Stripe specifically.
 
@@ -1029,7 +1031,7 @@ public interface PaymentProcessor {
 }
 ```
 
-#### 2. The Adaptee (The 3rd Party Library)
+<h4> 2. The Adaptee (The 3rd Party Library) </h4>
 
 Imagine this class comes from a library you downloaded (`paypal-sdk.jar`). You cannot edit this file.
 Notice the incompatible method signature (different name, different units/currency).
@@ -1044,7 +1046,7 @@ public class PayPalApi {
 ```
 
 
-#### 3. The Adapter (The Bridge)
+<h4> 3. The Adapter (The Bridge) </h4>
 
 This class implements your interface, but internally translates the call to the PayPal way of doing things.
 
@@ -1067,7 +1069,7 @@ public class PayPalAdapter implements PaymentProcessor {
 }
 ```
 
-#### 4. Client Code (The Application)
+<h4> 4. Client Code (The Application) </h4>
 
 Your main application logic (`CheckoutService`) stays clean. It keeps calling `.pay()`, blissfully unaware
 that it's actually talking to PayPal.
@@ -1088,7 +1090,7 @@ public class ECommerceApp {
 }
 ```
 
-#### Why this is realistic?
+<h4> Why this is realistic? </h4>
 
 * **Vendor Lock-in Prevention:** If next year you want to switch from PayPal to Stripe, you just write a `StripeAdapter`.
   You don't have to find-and-replace code in 500 places in your app.
@@ -1111,7 +1113,7 @@ Russian nesting dolls. Each layer adds a new behavior.
 * Official Definition: It attaches additional responsibilities to an object dynamically. 
 Decorators provide a flexible alternative to subclassing for extending functionality.
 
-### Why is it required? (The Problem with Inheritance)
+<h3> Why is it required? (The Problem with Inheritance) </h3>
 
 The main reason we need the Decorator pattern is to avoid "Class Explosion" (also known as "Inheritance Hell").
 
@@ -1130,14 +1132,14 @@ If you have 4 types of coffee and 5 types of toppings, you would need dozens of 
 cover every possible combination. If you add a new topping (e.g., "Soy Milk"), you have to create 
 a whole new set of classes (EspressoWithSoy, DecafWithSoy, etc.). This is unmaintainable.
 
-### The Solution: The Decorator Pattern
+<h3> The Solution: The Decorator Pattern </h3>
 
 Instead of creating a new class for every combination, you create one class for the base coffee and 
 separate classes for the "toppings" (Decorators).
 
 You then combine them at runtime.
 
-#### How it works (The "Coffee" Analogy):
+<h4> How it works (The "Coffee" Analogy): </h4>
 
 1. Base Object: You create a simple Espresso object.
     * Cost: $2.00
@@ -1151,7 +1153,7 @@ You then combine them at runtime.
 
 You end up with a **Sugar(Milk(Espresso))** object.
 
-#### Key Benefits
+<h4> Key Benefits </h4>
 
 * **Flexibility:** You can mix and match behaviors at runtime. You don't need to decide the 
 exact combination at compile time.
@@ -1160,7 +1162,7 @@ small classes that each do one specific thing (one handles "Milk", one handles "
 * **Open/Closed Principle:** You can add a new decorator (e.g., CaramelSyrup) without touching the
 existing Espresso or Milk code.
 
-### Real World Example of Decorator pattern in Java
+<h3> Real World Example of Decorator pattern in Java </h3>
 
 The Java I/O library is the most famous example of this pattern.
 
@@ -1180,7 +1182,7 @@ InputStream stream = new GZipInputStream(
                      );
 ```
 
-### Implementation of Decorator Pattern
+<h3> Implementation of Decorator Pattern </h3>
 
 Here is a clean implementation of the Decorator pattern using the **Coffee Shop** example.
 
@@ -1307,7 +1309,7 @@ Simple Coffee, Milk $6.5
 Simple Coffee, Milk, Sugar $7.0
 ```
 
-#### Why your CoffeeDecorator (Abstract Class) is important
+<h4> Why your CoffeeDecorator (Abstract Class) is important </h4>
 
 You might wonder: "Why do I need this abstract class? Can't Milk just implement Coffee directly?"
 
@@ -1332,7 +1334,7 @@ A practical, real-world example is an **E-Commerce Checkout Facade** that hides 
 of coordinating inventory, payment, shipping, and notification subsystems:
 
 
-### Production Java Example
+<h3> Production Java Example </h3>
 
 ```java
 package practice.facade;
@@ -1430,7 +1432,7 @@ public class FacadeDemo {
 }
 ```
 
-### Console Output:
+<h3> Console Output: </h3>
 
 ```text
 --- Starting Order Checkout Flow ---
@@ -1445,7 +1447,7 @@ public class FacadeDemo {
 
 ---
 
-### Facade vs. Adapter 
+<h3> Facade vs. Adapter  </h3>
 
 * **Facade:** Simplifies a complex subsystem without altering underlying interfaces (1-way high-level helper).
 * **Adapter:** Converts one incompatible interface into another expected interface (translator).
@@ -1460,14 +1462,14 @@ The **Proxy Pattern** is a structural design pattern where you provide a substit
 A proxy controls access to the original object, allowing you to perform something either before or after the request 
 gets to the original object.
 
-### Why is it required?
+<h3> Why is it required? </h3>
 
 The main purpose of a Proxy is Control. You generally use it when you want to add 
 functionality (like security, logging, or lazy loading) without changing the actual object's code.
 
-### Real-world Java proxies you already use
+<h3> Real-world Java proxies you already use </h3>
 
-#### Spring AOP (Most Common)
+<h4> Spring AOP (Most Common) </h4>
 
 When you use:
 
@@ -1501,12 +1503,12 @@ Controller → Proxy → Transaction logic → Real OrderService → Commit/Roll
 You are **not calling OrderService directly**. You are calling a **proxy object**.
 
 
-### Implementation of Proxy pattern
+<h3> Implementation of Proxy pattern </h3>
 
 We will implement a custom `@Transactional` annotation that automatically starts and commits transactions 
 without touching your business logic. This uses JDK Dynamic Proxies, the exact same mechanism Spring uses for interfaces.
 
-#### The Goal
+<h4> The Goal </h4>
 
 We want to write code like this:
 
@@ -1523,7 +1525,7 @@ public void pay() {
 // -> "Committing Transaction..."
 ```
 
-#### Step 1: Create the Annotation
+<h4> Step 1: Create the Annotation </h4>
 
 First, we need a marker to tell our framework which methods need a transaction.
 
@@ -1536,7 +1538,7 @@ public @interface MyTransactional {
 }
 ```
 
-#### Step 2: The Business Logic (Target)
+<h4> Step 2: The Business Logic (Target) </h4>
 
 For JDK Dynamic Proxies to work, your **class must implement an interface**.
 
@@ -1556,7 +1558,7 @@ class PaymentServiceImpl implements PaymentService {
 }
 ```
 
-#### Step 3: The Proxy Handler (The "Magic")
+<h4> Step 3: The Proxy Handler (The "Magic") </h4>
 
 This is where the AOP logic lives. This class intercepts every method call.
 
@@ -1603,7 +1605,7 @@ public class TransactionHandler implements InvocationHandler {
 }
 ```
 
-#### Step 4: The Factory (Wiring it up)
+<h4> Step 4: The Factory (Wiring it up) </h4>
 
 You need a helper to generate the proxy object. In Spring, the `ApplicationContext` does this for you.
 
@@ -1621,7 +1623,7 @@ public class ProxyFactory {
 }
 ```
 
-#### Step 5: Putting it all together (Demo)
+<h4> Step 5: Putting it all together (Demo) </h4>
 
 ```java
 public class Main {
@@ -1653,9 +1655,9 @@ When you run this, you will see the interception happening:
 ```
 
 
-### Key Components in the program
+<h3> Key Components in the program </h3>
 
-#### 1. Target (Real Object)
+<h4> 1. Target (Real Object) </h4>
 
 ```java
 PaymentServiceImpl realService = new PaymentServiceImpl();
@@ -1665,7 +1667,7 @@ PaymentServiceImpl realService = new PaymentServiceImpl();
 * Always created explicitly
 * Exists independently of the proxy
 
-#### 2. Proxy Object
+<h4> 2. Proxy Object </h4>
 
 Created using:
 
@@ -1678,7 +1680,7 @@ Proxy.newProxyInstance(...)
 * Implements the same interface as the target
 * Delegates calls via an `InvocationHandler`
 
-#### 3. InvocationHandler
+<h4> 3. InvocationHandler </h4>
 
 ```java
 class TransactionHandler implements InvocationHandler
@@ -1692,7 +1694,7 @@ class TransactionHandler implements InvocationHandler
     * Post-processing
     * Exception handling
 
-### Proxy.newProxyInstance(...) — Core API
+<h3> Proxy.newProxyInstance(...) — Core API </h3>
 
 ```java
 Object Proxy.newProxyInstance(
@@ -1709,7 +1711,7 @@ This method:
 * Creates an instance of that class
 * Returns the proxy object
 
-#### Parameter-by-Parameter Breakdown
+<h4> Parameter-by-Parameter Breakdown </h4>
 
 **1. ClassLoader loader**
 
@@ -1784,7 +1786,7 @@ handler.invoke(proxy, method, args);
 * Reused for every method call
 * Not created per invocation
 
-### What Happens When proxyService.pay() Is Called
+<h3> What Happens When proxyService.pay() Is Called </h3>
 
 Execution flow:
 
@@ -1803,7 +1805,7 @@ PaymentServiceImpl.pay()
 * JVM never calls the real method directly
 * All calls pass through `invoke()`
 
-### Object Creation Summary
+<h3> Object Creation Summary </h3>
 
 ```text
 1 real object        → PaymentServiceImpl
@@ -1815,7 +1817,7 @@ PaymentServiceImpl.pay()
 * Handler is created once
 * Method calls are intercepted repeatedly
 
-### Interview One-Liners
+<h3> Interview One-Liners </h3>
 
 What does `Proxy.newProxyInstance` do?
 > It dynamically generates a class that implements the given interfaces, loads it using the 
@@ -1836,11 +1838,11 @@ Who handles method calls on a proxy?
 Strategy Pattern defines a family of algorithms, encapsulates each one, and makes them interchangeable 
 at runtime without changing the client code.
 
-### Implementation of Strategy pattern
+<h3> Implementation of Strategy pattern </h3>
 
 You want to charge a customer, but they might pay with a Credit Card, PayPal, or Crypto.
 
-#### 1. The Strategy Interface
+<h4> 1. The Strategy Interface </h4>
 
 This defines the contract. All strategies must obey this.
 
@@ -1850,7 +1852,7 @@ public interface PaymentStrategy {
 }
 ```
 
-#### 2. The Concrete Strategies
+<h4> 2. The Concrete Strategies </h4>
 
 These are the different ways to perform the action.
 
@@ -1882,7 +1884,7 @@ public class PayPalStrategy implements PaymentStrategy {
 }
 ```
 
-#### 3. The Context (The Shopping Cart)
+<h4> 3. The Context (The Shopping Cart) </h4>
 
 This is the main class. It doesn't know how payment happens, it just knows that it happens. 
 It relies on the interface.
@@ -1907,7 +1909,7 @@ public class ShoppingCart {
 }
 ```
 
-#### 4. Usage (Swapping behavior at runtime)
+<h4> 4. Usage (Swapping behavior at runtime) </h4>
 
 ```java
 public class Main {
